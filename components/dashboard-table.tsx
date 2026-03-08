@@ -85,11 +85,7 @@ export function DashboardTable({
                   <div>
                     <p className="font-medium text-foreground">{issue.id}</p>
                     <p className="text-xs text-muted-foreground">
-                      {new Date(issue.reportedAt).toLocaleDateString('en-US', {
-                        year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                      })}
+                      {new Date(issue.reportedAt).toLocaleDateString()}
                     </p>
                   </div>
                 </div>
