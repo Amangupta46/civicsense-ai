@@ -1,35 +1,174 @@
-# v0-civic-sense-ai-frontend
+# 🚀 CivicSense AI
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+An AI-powered smart city solution that detects and reports real-world civic issues like potholes, garbage, and infrastructure damage using computer vision.
 
-## Built with v0
+---
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+## 🌍 Problem Statement
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_w0JSKLiXvlqjq43EWprwNAusZBg9)
+Urban areas face persistent civic challenges such as potholes, waste accumulation, and damaged infrastructure.
+These issues often go unnoticed or are reported too late, leading to safety risks and poor urban management.
 
-## Getting Started
+---
 
-First, run the development server:
+## 💡 Our Solution
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
+**CivicSense AI** uses advanced computer vision to automatically detect civic issues from images.
+
+* Users upload an image via the web interface
+* The backend processes it using a YOLO model
+* Detected issues are returned with bounding boxes
+* Data can be stored and tracked using PostgreSQL
+
+---
+
+## 🧠 Key Features
+
+* ✅ AI-powered detection of potholes & garbage
+* ✅ Image upload with real-time predictions
+* ✅ Full-stack architecture (Next.js + FastAPI + PostgreSQL)
+* ✅ Clean UI with responsive design
+* ✅ Scalable backend with database integration
+* ✅ Model managed using Git LFS
+
+---
+
+## 🛠️ Tech Stack
+
+* **Frontend:** Next.js (React Framework)
+* **Backend:** FastAPI (Python)
+* **Database:** PostgreSQL
+* **AI/ML:** YOLO (Ultralytics)
+* **Version Control:** Git + GitHub + Git LFS
+
+---
+
+## ⚙️ System Architecture
+
+```id="4mf3f1"
+User → Next.js Frontend → FastAPI Backend → YOLO Model → PostgreSQL Database
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⚙️ How It Works
 
-## Learn More
+1. User uploads an image through the frontend
+2. Frontend sends request to FastAPI backend
+3. Backend loads YOLO model and performs detection
+4. Detected objects (potholes, garbage) are identified
+5. Results are:
 
-To learn more, take a look at the following resources:
+   * Returned to frontend (visualized with bounding boxes)
+   * Stored in PostgreSQL (optional for tracking)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+---
 
-<a href="https://v0.app/chat/api/kiro/clone/Amangupta46/v0-civic-sense-ai-frontend" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+## ▶️ Setup & Installation
+
+### 1. Clone Repository
+
+```bash id="33bg20"
+git clone https://github.com/Amangupta46/civicsense-ai.git
+cd civicsense-ai
+```
+
+---
+
+### 2. Install Git LFS (Required)
+
+```bash id="o98fjz"
+git lfs install
+git lfs pull
+```
+
+---
+
+### 3. Backend Setup (FastAPI)
+
+```bash id="3xv5pn"
+cd backend
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+---
+
+### 4. Frontend Setup (Next.js)
+
+```bash id="65d9dp"
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+### 5. Database Setup (PostgreSQL)
+
+Create a PostgreSQL database and update your `.env`:
+
+```env id="h1e6go"
+DATABASE_URL=postgresql://username:password@localhost:5432/civicsense
+```
+
+---
+
+## 📦 Model Information
+
+* YOLO-based object detection model
+* Stored using Git LFS
+* Detects:
+
+  * Potholes
+  * Garbage
+  * Road damage
+
+---
+
+## 📸 Demo
+
+(Add screenshots here)
+
+* Image Upload UI
+* Detection Output (bounding boxes)
+* Dashboard / Map View
+
+---
+
+## 📁 Project Structure
+
+```id="wq4kl9"
+civicsense-ai/
+│
+├── frontend/        # Next.js frontend
+├── backend/         # FastAPI backend
+├── ai/              # Model + training pipeline
+├── database/        # DB configs (if any)
+├── README.md
+```
+
+---
+
+## 🚀 Future Improvements
+
+* Real-time CCTV-based detection
+* Geo-tagging of issues on map
+* Admin dashboard for authorities
+* Mobile application integration
+
+---
+
+## 👨‍💻 Author
+
+**Aman Gupta**
+GitHub: https://github.com/Amangupta46
+
+---
+
+## 🏁 Conclusion
+
+CivicSense AI bridges the gap between citizens and authorities by enabling automated, real-time detection of civic issues — contributing towards smarter, safer, and cleaner cities.
+
+---
+
