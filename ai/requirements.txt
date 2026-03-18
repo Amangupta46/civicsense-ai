@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# CivicSense AI -- Complete AI Module Requirements
+# RTX 3050 6GB  |  16GB RAM  |  i5-13450HX
+# ─────────────────────────────────────────────────────────────────────────────
+
+# == Core AI stack =============================================================
+ultralytics>=8.3.0          # YOLOv8 training + inference
+torch>=2.2.0                # PyTorch (CPU build)
+torchvision>=0.17.0         # Image transforms
+
+# == Image handling ============================================================
+Pillow>=10.0.0              # Image open / resize / compress / save
+opencv-python-headless>=4.9 # Used by Ultralytics (headless = no GUI dep)
+numpy>=1.26.0               # Array ops
+
+# == Dataset augmentation ======================================================
+albumentations>=1.4.0       # Used by augment_dataset.py
+
+# == Dataset download ==========================================================
+roboflow>=1.1.0             # Roboflow Universe downloader (Step 2)
+pyyaml>=6.0                 # YAML parsing (dataset.yaml)
+
+# == Data / metrics ============================================================
+matplotlib>=3.8.0           # Training curves saved by Ultralytics
+seaborn>=0.13.0             # Confusion matrix heatmap
+scipy>=1.13.0               # Statistical utilities
+psutil>=5.9.0               # RAM / CPU stats (used by benchmark.py)
+pandas>=2.0.0               # For reading results.csv from Ultralytics
+
+# == GPU optimisation ==========================================================
+# AMP (Automatic Mixed Precision) is handled by PyTorch -- no extra package.
+# For RTX 3050 (Ampere architecture) fp16 AMP is natively supported.
+
+# == Optional: GPU-accelerated PyTorch =========================================
+# If torch installed above is CPU-only, replace with GPU build:
+#
+# Windows (CUDA 12.1):
+#   pip install torch==2.4.0+cu121 torchvision==0.19.0+cu121 \
+#       --index-url https://download.pytorch.org/whl/cu121
+#
+# Verify GPU: python -c "import torch; print(torch.cuda.is_available())"
+
+# == Optional: ONNX export =====================================================
+# onnx>=1.16.0
+# onnxruntime-gpu>=1.18.0    # GPU-accelerated ONNX inference
+
+# == Optional: Kaggle datasets =================================================
+# kaggle>=1.6.0              # kaggle CLI for downloading Kaggle datasets

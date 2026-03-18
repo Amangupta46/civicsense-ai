@@ -4,7 +4,7 @@ import { PriorityBadge } from './priority-badge'
 import { StatusBadge } from './status-badge'
 import { CATEGORY_ICONS } from './category-icon'
 import type { Issue } from '@/lib/demo-data'
-import { cn } from '@/lib/utils'
+import { cn, formatDate } from '@/lib/utils'
 
 interface IssueCardProps {
   issue: Issue
@@ -64,7 +64,7 @@ export function IssueCard({ issue, className }: IssueCardProps) {
           </span>
           <span className="flex items-center gap-1 text-xs text-muted-foreground ml-auto">
             <Calendar className="h-3 w-3" />
-            {new Date(issue.reportedAt).toLocaleDateString()}
+            {formatDate(issue.reportedAt)}
           </span>
         </div>
       </div>

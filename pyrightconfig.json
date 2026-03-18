@@ -1,0 +1,7 @@
+{
+  "exclude": [
+    "ai/**"
+  ],
+  "reportMissingImports": false,
+  "reportMissingModuleSource": false
+}

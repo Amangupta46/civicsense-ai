@@ -1,0 +1,41 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# CivicSense AI — Python dependencies
+# Pin minor versions for reproducible builds; allow patch updates.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.6
+uvicorn[standard]==0.32.1          # ASGI server (includes uvloop + httptools)
+python-multipart==0.0.20           # Required for Form + File uploads
+
+# ── Settings ──────────────────────────────────────────────────────────────────
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# ── Database ──────────────────────────────────────────────────────────────────
+sqlalchemy==2.0.36
+asyncpg==0.30.0                    # Async PostgreSQL driver
+alembic==1.14.0                    # Schema migrations
+
+# ── Image processing ──────────────────────────────────────────────────────────
+Pillow==11.1.0
+aiofiles==24.1.0                   # Async file I/O
+
+# ── AI Model ──────────────────────────────────────────────────────────────────
+ultralytics==8.3.55                # YOLOv8 — comment out if weights not available
+# torch==2.5.1                     # Uncomment if you need explicit torch version
+# torchvision==0.20.1
+
+# ── Rate limiting ─────────────────────────────────────────────────────────────
+slowapi==0.1.9
+
+# ── Security / CORS ───────────────────────────────────────────────────────────
+# (CORS is handled by FastAPI's built-in CORSMiddleware)
+python-jose[cryptography]==3.3.0   # JWT tokens (future auth)
+passlib[bcrypt]==1.7.4             # Password hashing (future auth)
+
+# ── HTTP client (internal service calls) ─────────────────────────────────────
+httpx==0.28.1
+
+# ── Observability ─────────────────────────────────────────────────────────────
+structlog==24.4.0                  # Structured JSON logging (optional upgrade)

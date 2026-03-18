@@ -1,0 +1,9 @@
+# Keep dataset image/label directories in git, ignore actual data files
+# (images are typically large and should be stored in cloud / DVC)
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.bmp
+*.txt
+!.gitkeep

@@ -1,0 +1,9 @@
+names:
+  0: garbage
+  1: pothole
+  2: water_leak
+  3: broken_streetlight
+nc: 4
+path: C:\Users\Dell\Desktop\CIVICSENSE AI 1\ai\dataset
+train: images/train
+val: images/val

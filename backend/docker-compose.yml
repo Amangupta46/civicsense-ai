@@ -1,0 +1,75 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CivicSense AI — Docker Compose (local development)
+#
+# Services:
+#   db       – PostgreSQL 16
+#   backend  – FastAPI (hot-reload via bind mount)
+#
+# Usage:
+#   docker compose up --build
+#   docker compose down -v   (remove volumes)
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── PostgreSQL ──────────────────────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: civicsense_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: civicsense
+      POSTGRES_PASSWORD: civicsense
+      POSTGRES_DB: civicsense_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civicsense -d civicsense_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── FastAPI Backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      target: builder          # Use builder stage for dev (has all tools)
+    container_name: civicsense_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://civicsense:civicsense@db:5432/civicsense_db
+      UPLOAD_DIR: uploads
+      MODEL_PATH: models/civicsense_yolov8.pt
+      SECRET_KEY: dev-secret-key-change-in-production
+      DEBUG: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      # Bind mount for hot-reload in development
+      - .:/app
+      # Named volume for persistent uploads
+      - upload_data:/app/uploads
+    command:
+      [
+        "uvicorn", "app.main:app",
+        "--host", "0.0.0.0",
+        "--port", "8000",
+        "--reload",           # Hot-reload on file change
+        "--reload-dir", "app"
+      ]
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:
+  upload_data:

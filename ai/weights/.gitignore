@@ -1,0 +1,7 @@
+# Keep weights/ in git but don't commit .pt files (they're 100MB+)
+*.pt
+*.onnx
+*.engine
+*.tflite
+*.pb
+!.gitkeep

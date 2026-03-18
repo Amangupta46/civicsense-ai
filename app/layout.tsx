@@ -1,15 +1,16 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import { ThemeProviderWrapper } from '@/components/theme-provider-wrapper'
+import { Toaster } from '@/components/ui/sonner'
+import { AIChatWidget } from '@/components/ai-chat-widget'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
   title: 'CivicSense AI – Smart City Issue Detection Platform',
   description:
-    'Upload a photo of any city problem and let AI categorize, prioritize, and route it to the relevant authorities.',
-  generator: 'v0.app',
+    'Empowering Citizens with AI for Better Civic Governance. Upload a photo of any city problem and let AI categorize, prioritize, and route it to the relevant authorities.',
 }
 
 export default function RootLayout({
@@ -18,10 +19,13 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <body className="font-sans antialiased bg-background text-foreground">
-        {children}
-        <Analytics />
+        <ThemeProviderWrapper>
+          {children}
+          <AIChatWidget />
+          <Toaster />
+        </ThemeProviderWrapper>
       </body>
     </html>
   )

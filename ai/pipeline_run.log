@@ -1,0 +1,30 @@
+20:08:24  WARNING   No CUDA GPU -- falling back to CPU
+20:08:24  INFO      
+20:08:24  INFO      ============================================================
+20:08:24  INFO      STEP 1: Dataset Discovery
+20:08:24  INFO      CMD:  C:\Users\Dell\AppData\Local\Programs\Python\Python310\python.exe C:\Users\Dell\Desktop\CIVICSENSE AI 1\ai\models\download_dataset.py --dry-run --api-key MW0PEylGIDDlEJQamafP
+20:08:24  INFO      ============================================================
+20:08:24  INFO      STEP 1 PASS in 0.3 s
+20:08:24  INFO      
+20:08:24  INFO      ============================================================
+20:08:24  INFO      STEP 2: Dataset Download (Roboflow)
+20:08:24  INFO      CMD:  C:\Users\Dell\AppData\Local\Programs\Python\Python310\python.exe C:\Users\Dell\Desktop\CIVICSENSE AI 1\ai\models\download_dataset.py --api-key MW0PEylGIDDlEJQamafP
+20:08:24  INFO      ============================================================
+20:12:07  INFO      STEP 2 PASS in 222.5 s
+20:12:07  INFO      
+20:12:07  INFO      ============================================================
+20:12:07  INFO      STEP 3: Dataset Cleaning
+20:12:07  INFO      CMD:  C:\Users\Dell\AppData\Local\Programs\Python\Python310\python.exe C:\Users\Dell\Desktop\CIVICSENSE AI 1\ai\models\clean_dataset.py --fix-labels
+20:12:07  INFO      ============================================================
+20:12:22  INFO      STEP 3 PASS in 15.0 s
+20:12:22  INFO      
+20:12:22  INFO      ============================================================
+20:12:22  INFO      STEP 4: Dataset Balancing / Augmentation
+20:12:22  INFO      CMD:  C:\Users\Dell\AppData\Local\Programs\Python\Python310\python.exe C:\Users\Dell\Desktop\CIVICSENSE AI 1\ai\models\augment_dataset.py --ratio 0.6 --max-aug 8
+20:12:22  INFO      ============================================================
+20:16:11  INFO      STEP 4 PASS in 229.0 s
+20:16:11  INFO      
+20:16:11  INFO      ============================================================
+20:16:11  INFO      STEP 5: YOLOv8 Training (RTX 3050, AMP, cache=True)
+20:16:11  INFO      CMD:  C:\Users\Dell\AppData\Local\Programs\Python\Python310\python.exe C:\Users\Dell\Desktop\CIVICSENSE AI 1\ai\models\train.py --model yolov8s.pt --epochs 100 --batch 12 --imgsz 640 --device cpu --workers 4 --name civicsense_v1 --skip-clean
+20:16:11  INFO      ============================================================
