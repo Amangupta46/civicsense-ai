@@ -4,6 +4,7 @@ import './globals.css'
 import { ThemeProviderWrapper } from '@/components/theme-provider-wrapper'
 import { Toaster } from '@/components/ui/sonner'
 import { AIChatWidget } from '@/components/ai-chat-widget'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
 
@@ -26,6 +27,7 @@ export default function RootLayout({
           <AIChatWidget />
           <Toaster />
         </ThemeProviderWrapper>
+        <SpeedInsights />
       </body>
     </html>
   )
